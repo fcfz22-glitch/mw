@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>流光画布 · Hello World</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png" sizes="64x64">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="subpage" data-page="canvas">
+  <div class="aurora" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="sub-topbar">
+    <a class="sub-brand" href="index.html"><span class="sub-brand-dot" aria-hidden="true"></span><span>Hello World</span></a>
+    <nav class="sub-nav" aria-label="应用导航">
+      <a data-nav="calculator" href="calculator.html">计算器</a>
+      <a data-nav="palette" href="palette.html">色彩实验室</a>
+      <a data-nav="canvas" href="canvas.html">流光画布</a>
+      <a href="index.html">首页</a>
+    </nav>
+  </header>
+
+  <main class="sub-main">
+    <div class="sub-heading">
+      <h1>流光画布</h1>
+      <p>用 Canvas 绘制的彩色粒子流，移动鼠标牵引光点，点击迸发新粒子。</p>
+    </div>
+
+    <div class="canvas-stage" id="stage">
+      <canvas id="fx-canvas" aria-label="交互式彩色粒子画布"></canvas>
+      <div class="canvas-overlay">
+        <span class="overlay-hint">移动鼠标或点击画布</span>
+        <label for="density">数量 <input id="density" type="range" min="30" max="160" value="80"></label>
+        <label for="velocity">速度 <input id="velocity" type="range" min="1" max="8" value="3"></label>
+        <button type="button" class="glass-btn glass-btn-sm" id="toggle-run">暂停</button>
+        <button type="button" class="glass-btn glass-btn-sm" id="clear-canvas">清空</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/canvas.js" defer></script>
+</body>
+</html>

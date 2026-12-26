@@ -1,17 +1,38 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hello, World!</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23ccc%22/></svg>">
-<style>
-*{margin:0}
-body{display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#1e3c72,#2a5298 25%,#6b5b95 50%,#764ba2 75%,#8e44ad);font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#fff}
-h1{font-size:32px;font-weight:700;letter-spacing:6px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Hello World</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png" sizes="64x64">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
-<h1>Hello, World!</h1>
+  <div class="aurora" id="aurora" aria-hidden="true">
+    <div class="orb-field" id="orb-field">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+    <span class="aurora-spot"></span>
+    <span class="aurora-vignette"></span>
+  </div>
+
+  <main class="home-stage">
+    <h1 class="home-title">Hello World</h1>
+    <nav class="home-actions" aria-label="进入应用">
+      <a class="glass-btn" href="calculator.html"><span class="btn-glyph" aria-hidden="true">＋</span>计算器</a>
+      <a class="glass-btn" href="palette.html"><span class="btn-glyph" aria-hidden="true">◈</span>色彩实验室</a>
+      <a class="glass-btn" href="canvas.html"><span class="btn-glyph" aria-hidden="true">✦</span>流光画布</a>
+    </nav>
+  </main>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/background.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>色彩实验室 · Hello World</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png" sizes="64x64">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="subpage" data-page="palette">
+  <div class="aurora" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="sub-topbar">
+    <a class="sub-brand" href="index.html"><span class="sub-brand-dot" aria-hidden="true"></span><span>Hello World</span></a>
+    <nav class="sub-nav" aria-label="应用导航">
+      <a data-nav="calculator" href="calculator.html">计算器</a>
+      <a data-nav="palette" href="palette.html">色彩实验室</a>
+      <a data-nav="canvas" href="canvas.html">流光画布</a>
+      <a href="index.html">首页</a>
+    </nav>
+  </header>
+
+  <main class="sub-main">
+    <div class="sub-heading">
+      <h1>色彩实验室</h1>
+      <p>拖动色相与流速，实时生成会流动的渐变配色，并把 CSS 代码复制走。</p>
+    </div>
+
+    <div class="palette-layout">
+      <section class="panel palette-preview-wrap" aria-label="渐变预览">
+        <div class="palette-preview" id="preview">
+          <div class="palette-swatches" id="swatches"></div>
+        </div>
+      </section>
+
+      <section class="panel palette-panel" aria-label="配色控制">
+        <div class="control-group">
+          <label class="control-label" for="h1">色相 1 <span id="h1-val">330°</span></label>
+          <input id="h1" type="range" min="0" max="360" value="330">
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="h2">色相 2 <span id="h2-val">265°</span></label>
+          <input id="h2" type="range" min="0" max="360" value="265">
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="h3">色相 3 <span id="h3-val">195°</span></label>
+          <input id="h3" type="range" min="0" max="360" value="195">
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="speed">流动周期 <span id="speed-val">8s</span></label>
+          <input id="speed" type="range" min="2" max="20" value="8">
+        </div>
+
+        <div class="palette-presets" id="presets"></div>
+        <div class="code-box" id="css-code"></div>
+
+        <div class="palette-actions">
+          <button type="button" class="glass-btn glass-btn-sm" id="randomize">随机配色</button>
+          <button type="button" class="glass-btn glass-btn-sm" id="copy-css">复制 CSS</button>
+          <button type="button" class="glass-btn glass-btn-sm" id="apply-bg">应用到页面背景</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/palette.js" defer></script>
+</body>
+</html>

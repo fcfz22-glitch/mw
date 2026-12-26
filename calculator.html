@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>计算器 · Hello World</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png" sizes="64x64">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="subpage" data-page="calculator">
+  <div class="aurora" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="sub-topbar">
+    <a class="sub-brand" href="index.html"><span class="sub-brand-dot" aria-hidden="true"></span><span>Hello World</span></a>
+    <nav class="sub-nav" aria-label="应用导航">
+      <a data-nav="calculator" href="calculator.html">计算器</a>
+      <a data-nav="palette" href="palette.html">色彩实验室</a>
+      <a data-nav="canvas" href="canvas.html">流光画布</a>
+      <a href="index.html">首页</a>
+    </nav>
+  </header>
+
+  <main class="sub-main">
+    <div class="sub-heading">
+      <h1>计算器</h1>
+      <p>支持负数、一元负号、括号与小数；最近 20 条结果自动保存在本地缓存中。</p>
+    </div>
+
+    <div class="calc-layout">
+      <section class="panel calc-panel" aria-label="计算器面板">
+        <div class="calc-display">
+          <div class="calc-expression" id="expression" aria-live="polite"></div>
+          <div class="calc-result" id="result" aria-live="polite">0</div>
+        </div>
+
+        <div class="calc-keys" id="keypad">
+          <button type="button" class="key key-fn" data-key="AC">AC</button>
+          <button type="button" class="key key-fn" data-key="⌫">⌫</button>
+          <button type="button" class="key key-fn" data-key="±" title="切换正负号">±</button>
+          <button type="button" class="key key-op" data-key="÷">÷</button>
+
+          <button type="button" class="key" data-key="7">7</button>
+          <button type="button" class="key" data-key="8">8</button>
+          <button type="button" class="key" data-key="9">9</button>
+          <button type="button" class="key key-op" data-key="×">×</button>
+
+          <button type="button" class="key" data-key="4">4</button>
+          <button type="button" class="key" data-key="5">5</button>
+          <button type="button" class="key" data-key="6">6</button>
+          <button type="button" class="key key-op" data-key="-">−</button>
+
+          <button type="button" class="key" data-key="1">1</button>
+          <button type="button" class="key" data-key="2">2</button>
+          <button type="button" class="key" data-key="3">3</button>
+          <button type="button" class="key key-op" data-key="+">+</button>
+
+          <button type="button" class="key key-fn" data-key="(">(</button>
+          <button type="button" class="key" data-key="0">0</button>
+          <button type="button" class="key" data-key=".">.</button>
+          <button type="button" class="key key-fn" data-key=")">)</button>
+
+          <button type="button" class="key key-eq" data-key="=">=</button>
+        </div>
+
+        <p class="calc-tip">键盘也可直接输入：数字、+ − × ÷、( )、± 可用 n 切换，Enter 计算</p>
+      </section>
+
+      <aside class="panel history-panel" aria-label="计算缓存">
+        <div class="history-head">
+          <h2>计算缓存</h2>
+          <div class="history-actions">
+            <span class="history-count" id="cache-count">0 / 20</span>
+            <button type="button" class="glass-btn glass-btn-sm" id="clear-cache">清空</button>
+          </div>
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/calc-engine.js" defer></script>
+  <script src="js/calculator.js" defer></script>
+</body>
+</html>
