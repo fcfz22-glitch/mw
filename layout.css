@@ -1,0 +1,192 @@
+/* =========================================================
+   layout.css — 首页居中布局、子页面结构与响应式
+   ========================================================= */
+
+/* ---------- 首页：一句话 + 三个按钮 ---------- */
+.home-stage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(36px, 7vh, 64px);
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.home-title {
+  margin: 0;
+  font-size: 4rem;
+  font-size: clamp(3.4rem, 12vw, 9rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 6px 30px rgba(20, 6, 60, 0.28), 0 0 70px rgba(255, 255, 255, 0.38);
+  animation: title-glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes title-glow {
+  0% { text-shadow: 0 6px 30px rgba(20, 6, 60, 0.3), 0 0 40px rgba(255, 255, 255, 0.28); }
+  100% { text-shadow: 0 6px 36px rgba(20, 6, 60, 0.36), 0 0 90px rgba(255, 255, 255, 0.62); }
+}
+
+.home-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* ---------- 子页面通用 ---------- */
+.sub-topbar {
+  width: calc(100% - 40px);
+  max-width: 1120px;
+  width: min(100% - 40px, 1120px);
+  margin: 22px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.sub-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 750;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+
+.sub-brand-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff3d81, #00e5ff, #b4ff39);
+  animation: dot-spin 5s linear infinite;
+}
+
+@keyframes dot-spin {
+  to { filter: hue-rotate(360deg); }
+}
+
+.sub-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sub-nav a {
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.sub-nav a:hover,
+.sub-nav a.is-active {
+  background: var(--glass-strong);
+  color: #fff;
+}
+
+.sub-main {
+  flex: 1;
+  width: calc(100% - 40px);
+  max-width: 1120px;
+  width: min(100% - 40px, 1120px);
+  margin: 26px auto 24px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: var(--shadow);
+}
+
+.calc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.palette-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+@media (max-width: 860px) {
+  .calc-layout,
+  .palette-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .sub-topbar {
+    width: calc(100% - 24px);
+    width: min(100% - 24px, 1120px);
+    padding: 10px 12px;
+    margin-top: 12px;
+  }
+
+  .sub-main {
+    width: calc(100% - 24px);
+    width: min(100% - 24px, 1120px);
+    margin-top: 18px;
+  }
+
+  .sub-brand span:last-child {
+    display: none;
+  }
+
+  .home-actions {
+    gap: 12px;
+  }
+}
+
+/* 横屏手机、矮屏窗口：收紧间距，避免内容溢出 */
+@media (max-height: 560px) and (orientation: landscape) {
+  .home-stage {
+    gap: 22px;
+    padding: 16px 20px;
+  }
+
+  .home-title {
+    font-size: clamp(2.6rem, 9vh, 4rem);
+  }
+
+  .glass-btn {
+    min-height: 48px;
+    padding: 0 20px;
+  }
+}
+
+/* 触屏设备：加大可点击区域 */
+[data-input="touch"] .key {
+  min-height: 64px;
+}
+
+[data-input="touch"] .glass-btn {
+  min-height: 64px;
+}
